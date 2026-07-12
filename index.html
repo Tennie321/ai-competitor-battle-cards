@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Agency Competitor Battle Cards | Win More Deals</title>
+    <meta name="description" content="Generate professional competitive battle cards, market grids, and win/loss analysis for your AI automation agency. Close more deals against Zapier, Make, n8n and more.">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+            background: #0a0a0f;
+            color: #e0e0e0;
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        /* Animated gradient background */
+        .bg-gradient {
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: linear-gradient(135deg, #0a0a1a 0%, #1a0a2e 25%, #0a1a2e 50%, #0a0a1a 75%, #1a0a1a 100%);
+            background-size: 400% 400%;
+            animation: gradientShift 15s ease infinite;
+            z-index: -2;
+        }
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .bg-particles {
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            z-index: -1;
+            background:
+                radial-gradient(1px 1px at 20% 30%, rgba(99,102,241,0.3), transparent),
+                radial-gradient(1px 1px at 40% 70%, rgba(139,92,246,0.3), transparent),
+                radial-gradient(1px 1px at 60% 20%, rgba(236,72,153,0.3), transparent),
+                radial-gradient(1px 1px at 80% 60%, rgba(99,102,241,0.2), transparent),
+                radial-gradient(1px 1px at 10% 80%, rgba(139,92,246,0.2), transparent),
+                radial-gradient(1px 1px at 90% 10%, rgba(236,72,153,0.2), transparent);
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* Hero */
+        .hero {
+            padding: 100px 0 60px;
+            text-align: center;
+            position: relative;
+        }
+        .hero-badge {
+            display: inline-block;
+            background: rgba(99,102,241,0.15);
+            border: 1px solid rgba(99,102,241,0.3);
+            color: #818cf8;
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 24px;
+            letter-spacing: 0.5px;
+        }
+        .hero h1 {
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            font-weight: 800;
+            line-height: 1.2;
+            margin-bottom: 20px;
+            background: linear-gradient(135deg, #818cf8, #c084fc, #f472b6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .hero p {
+            font-size: 1.2rem;
+            color: #9ca3af;
+            max-width: 700px;
+            margin: 0 auto 32px;
+        }
+        .hero-cta {
+            display: flex;
+            gap: 16px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        .btn-primary {
+            background: linear-gradient(135deg, #6366f1, #a855f7);
+            color: white;
+            border: none;
+            padding: 14px 36px;
+            border-radius: 12px;
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-block;
+        }
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 30px rgba(99,102,241,0.4);
+        }
+        .btn-secondary {
+            background: rgba(255,255,255,0.05);
+            color: #e0e0e0;
+            border: 1px solid rgba(255,255,255,0.15);
+            padding: 14px 36px;
+            border-radius: 12px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-block;
+        }
+        .btn-secondary:hover {
+            background: rgba(255,255,255,0.1);
+            border-color: rgba(255,255,255,0.3);
+            transform: translateY(-2px);
+        }
+
+        .hero-stats {
+            display: flex;
+            justify-content: center;
+            gap: 48px;
+            margin-top: 48px;
+            flex-wrap: wrap;
+        }
+        .stat {
+            text-align: center;
+        }
+        .stat-number {
+            font-size: 2rem;
+            font-weight: 800;
+            color: #818cf8;
+        }
+        .stat-label {
+            font-size: 0.9rem;
+            color: #6b7280;
+        }
+
+        /* Sections */
+        section { padding: 80px 0; }
+        .section-title {
+            font-size: 2rem;
+            font-weight: 800;
+            text-align: center;
+            margin-bottom: 16px;
+            background: linear-gradient(135deg, #818cf8, #c084fc);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .section-subtitle {
+            text-align: center;
+            color: #9ca3af;
+            margin-bottom: 48px;
+            font-size: 1.1rem;
+        }
+
+        /* Product Cards */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 24px;
+        }
+        .feature-card {
+            background: rgba(255,255,255,0.03);
+            border: 1px solid rgba(255,255,255,0.08);
+            border-radius: 16px;
+            padding: 32px;
+            transition: all 0.3s;
+        }
+        .feature-card:hover {
+            border-color: rgba(99,102,241,0.3);
+            transform: translateY(-4px);
+            box-shadow: 0 12px 40px rgba(99,102,241,0.1);
+        }
+        .feature-icon {
+            font-size: 2rem;
+            margin-bottom: 16px;
+            display: block;
+        }
+        .feature-card h3 {
+            font-size: 1.2rem;
+            font-weight: 700;
+            margin-bottom: 12px;
+            color: #e0e0e0;
+        }
+        .feature-card p {
+            color: #9ca3af;
+            font-size: 0.95rem;
+        }
+        .feature-tag {
+            display: inline-block;
+            background: rgba(99,102,241,0.12);
+            border: 1px solid rgba(99,102,241,0.2);
+            color: #818cf8;
+            padding: 3px 10px;
+            border-radius: 12px;
+            font-size: 11px;
+            font-weight: 600;
+            margin-top: 12px;
+        }
+
+        /* Pricing */
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 24px;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+        .pricing-card {
+            background: rgba(255,255,255,0.03);
+            border: 1px solid rgba(255,255,255,0.08);
+            border-radius: 16px;
+            padding: 36px;
+            text-align: center;
+            transition: all 0.3s;
+            position: relative;
+        }
+        .pricing-card.featured {
+            border-color: rgba(99,102,241,0.4);
+            background: rgba(99,102,241,0.05);
+        }
+        .pricing-card.featured::before {
+            content: 'BEST VALUE';
+            position: absolute;
+            top: -12px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: linear-gradient(135deg, #6366f1, #a855f7);
+            padding: 4px 16px;
+            border-radius: 12px;
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 1px;
+            color: white;
+        }
+        .pricing-card:hover {
+            transform: translateY(-4px);
+        }
+        .pricing-name { font-size: 1.1rem; color: #9ca3af; margin-bottom: 8px; }
+        .pricing-price {
+            font-size: 3rem;
+            font-weight: 800;
+            color: white;
+            margin-bottom: 4px;
+        }
+        .pricing-price span { font-size: 1.2rem; color: #6b7280; font-weight: 400; }
+        .pricing-desc {
+            color: #6b7280;
+            font-size: 0.9rem;
+            margin-bottom: 24px;
+        }
+        .pricing-features {
+            list-style: none;
+            margin-bottom: 24px;
+            text-align: left;
+        }
+        .pricing-features li {
+            padding: 8px 0;
+            color: #9ca3af;
+            font-size: 0.9rem;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+        }
+        .pricing-features li::before {
+            content: '✓ ';
+            color: #22c55e;
+            font-weight: 700;
+        }
+
+        /* FAQ */
+        .faq-grid {
+            max-width: 700px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+        .faq-item {
+            background: rgba(255,255,255,0.03);
+            border: 1px solid rgba(255,255,255,0.08);
+            border-radius: 12px;
+            padding: 20px 24px;
+        }
+        .faq-question {
+            font-weight: 700;
+            font-size: 1rem;
+            color: #e0e0e0;
+            margin-bottom: 8px;
+            cursor: pointer;
+        }
+        .faq-answer {
+            color: #9ca3af;
+            font-size: 0.95rem;
+        }
+
+        /* Email Capture */
+        .email-section {
+            background: linear-gradient(135deg, rgba(99,102,241,0.08), rgba(168,85,247,0.08));
+            border: 1px solid rgba(99,102,241,0.2);
+            border-radius: 20px;
+            padding: 48px;
+            text-align: center;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        .email-section h3 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 12px;
+            color: #e0e0e0;
+        }
+        .email-section p {
+            color: #9ca3af;
+            margin-bottom: 24px;
+        }
+        .email-form {
+            display: flex;
+            gap: 12px;
+            max-width: 450px;
+            margin: 0 auto;
+        }
+        .email-form input {
+            flex: 1;
+            padding: 12px 18px;
+            border-radius: 10px;
+            border: 1px solid rgba(255,255,255,0.15);
+            background: rgba(255,255,255,0.05);
+            color: white;
+            font-size: 0.95rem;
+            outline: none;
+        }
+        .email-form input:focus {
+            border-color: #6366f1;
+            box-shadow: 0 0 0 3px rgba(99,102,241,0.2);
+        }
+        .email-form input::placeholder { color: #6b7280; }
+        .email-form button {
+            background: linear-gradient(135deg, #6366f1, #a855f7);
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 10px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s;
+            white-space: nowrap;
+        }
+        .email-form button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 20px rgba(99,102,241,0.3);
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 40px 0;
+            color: #6b7280;
+            font-size: 0.85rem;
+            border-top: 1px solid rgba(255,255,255,0.05);
+        }
+        footer a { color: #818cf8; text-decoration: none; }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero { padding: 60px 0 40px; }
+            .hero-stats { gap: 24px; }
+            .email-form { flex-direction: column; }
+            .pricing-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <div class="bg-gradient"></div>
+    <div class="bg-particles"></div>
+
+    <!-- Hero -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-badge">🔥 New — AI Agency Competitive Intelligence Tool</div>
+            <h1>Win More Deals With<br>Competitor Battle Cards</h1>
+            <p>Generate professional battle cards, market grids, and win/loss analysis reports. Know exactly how to position your AI automation agency against Zapier, Make, n8n, and enterprise platforms.</p>
+            <div class="hero-cta">
+                <a href="#pricing" class="btn-primary">Get the Tool — $14</a>
+                <a href="#features" class="btn-secondary">See Features ↓</a>
+            </div>
+            <div class="hero-stats">
+                <div class="stat">
+                    <div class="stat-number">10</div>
+                    <div class="stat-label">Industry Templates</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-number">4</div>
+                    <div class="stat-label">Tool Modes</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-number">0</div>
+                    <div class="stat-label">Dependencies</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-number">700+</div>
+                    <div class="stat-label">Lines of Code</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features -->
+    <section id="features">
+        <div class="container">
+            <h2 class="section-title">4 Powerful Modes. One CLI Tool.</h2>
+            <p class="section-subtitle">Everything you need to research competitors and close more deals.</p>
+
+            <div class="features-grid">
+                <div class="feature-card">
+                    <span class="feature-icon">🛡️</span>
+                    <h3>Battle Card Generator</h3>
+                    <p>Generate single-competitor analysis with strengths/weaknesses inventory, positioning matrix, objection handling scripts, and sales team takeaways.</p>
+                    <span class="feature-tag">Includes 6 sample battle cards</span>
+                </div>
+
+                <div class="feature-card">
+                    <span class="feature-icon">📊</span>
+                    <h3>Market Comparison Grid</h3>
+                    <p>Compare competitors side-by-side across pricing, features, audience, and market share. Get strategic positioning recommendations for where to compete.</p>
+                    <span class="feature-tag">Batch CSV import</span>
+                </div>
+
+                <div class="feature-card">
+                    <span class="feature-icon">📈</span>
+                    <h3>Win/Loss Analysis</h3>
+                    <p>Track deal outcomes, calculate win rates, and identify patterns in why you win and lose. Turn data into actionable sales strategy.</p>
+                    <span class="feature-tag">CSV import & export</span>
+                </div>
+
+                <div class="feature-card">
+                    <span class="feature-icon">🎯</span>
+                    <h3>Positioning Report</h3>
+                    <p>Strategic market positioning with value proposition canvas, positioning pyramid, market map, and channel-specific messaging strategies.</p>
+                    <span class="feature-tag">Industry-specific templates</span>
+                </div>
+
+                <div class="feature-card">
+                    <span class="feature-icon">💬</span>
+                    <h3>Interactive Mode</h3>
+                    <p>Guided step-by-step battle card creation with prompts for every field. No command-line expertise needed.</p>
+                    <span class="feature-tag">Beginner-friendly</span>
+                </div>
+
+                <div class="feature-card">
+                    <span class="feature-icon">⚡</span>
+                    <h3>Batch Processing</h3>
+                    <p>Upload a CSV of competitors and generate battle cards for all of them at once. Perfect for quarterly competitive analysis.</p>
+                    <span class="feature-tag">Bulk generation</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sample Output Preview -->
+    <section>
+        <div class="container">
+            <h2 class="section-title">Professional Output You Can Use Immediately</h2>
+            <p class="section-subtitle">Every battle card includes sales scripts for handling objections.</p>
+
+            <div class="features-grid" style="max-width: 700px; margin: 0 auto;">
+                <div class="feature-card" style="text-align: center;">
+                    <h3>📧 Objection: "We already use Zapier"</h3>
+                    <p style="font-style: italic; color: #c084fc; font-size: 1rem; margin: 16px 0;">"Most of our clients started with Zapier too. What they found is that Zapier handles simple workflows — the real ROI comes from AI-powered decision-making that Zapier can't do. We don't replace Zapier — we build on top of it."</p>
+                    <span class="feature-tag">4 objection scripts per battle card</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing -->
+    <section id="pricing">
+        <div class="container">
+            <h2 class="section-title">Simple Pricing</h2>
+            <p class="section-subtitle">One-time purchase, lifetime access, no subscriptions.</p>
+            <div class="pricing-grid">
+                <div class="pricing-card">
+                    <div class="pricing-name">Standalone</div>
+                    <div class="pricing-price">$14 <span></span></div>
+                    <div class="pricing-desc">Everything you need</div>
+                    <ul class="pricing-features">
+                        <li>Battle Card Generator</li>
+                        <li>Market Comparison Grid</li>
+                        <li>Win/Loss Analysis</li>
+                        <li>Positioning Reports</li>
+                        <li>Interactive Mode</li>
+                        <li>10 Industry Templates</li>
+                        <li>Sample Data Included</li>
+                        <li>Lifetime Updates</li>
+                    </ul>
+                    <a href="#" class="btn-primary" style="width:100%">Buy $14 →</a>
+                </div>
+
+                <div class="pricing-card featured">
+                    <div class="pricing-name">AI Revenue Toolkit Bundle</div>
+                    <div class="pricing-price">$37 <span>(was $58)</span></div>
+                    <div class="pricing-desc">36% off — best value</div>
+                    <ul class="pricing-features">
+                        <li>✓ Competitor Battle Cards ($14 value)</li>
+                        <li>✓ Cold Email Generator ($14 value)</li>
+                        <li>✓ SOP Generator ($14 value)</li>
+                        <li>✓ Knowledge Base Generator ($14 value)</li>
+                        <li>✓ Project Scoping Calculator ($14 value)</li>
+                        <li>✓ 8+ More Agency Tools</li>
+                        <li>✓ Bundle-Only Bonuses</li>
+                        <li>✓ Lifetime Access + Updates</li>
+                    </ul>
+                    <a href="#" class="btn-primary" style="width:100%">Buy Bundle $37 →</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Email Capture -->
+    <section>
+        <div class="container">
+            <div class="email-section">
+                <h3>📬 Get a Free Sample Battle Card</h3>
+                <p>Enter your email and we'll send you the complete Zapier battle card — fully editable, with sales scripts and positioning strategy.</p>
+                <form class="email-form" onsubmit="alert('Free sample coming soon! For now, clone the repo to get all sample data.'); return false;">
+                    <input type="email" placeholder="Enter your email" required>
+                    <button type="submit">Send Sample →</button>
+                </form>
+                <p style="margin-top: 12px; font-size: 0.8rem; color: #6b7280;">No spam. Unsubscribe anytime.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ -->
+    <section>
+        <div class="container">
+            <h2 class="section-title">FAQ</h2>
+            <p class="section-subtitle">Common questions about the Competitor Battle Card Generator.</p>
+            <div class="faq-grid">
+                <div class="faq-item">
+                    <div class="faq-question">What makes this different from competitive analysis templates?</div>
+                    <div class="faq-answer">Generic templates give you a blank page. This tool generates complete battle cards with strengths/weaknesses, positioning matrices, sales scripts, and industry-specific pain points. Built specifically for AI automation agencies competing against tools like Zapier, Make, n8n, and enterprise platforms.</div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">Do I need to know Python to use it?</div>
+                    <div class="faq-answer">No. The interactive mode walks you through everything step by step with prompts. If you can type answers to questions, you can generate a battle card. The CLI modes are optional for power users.</div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">What kind of output does it produce?</div>
+                    <div class="faq-answer">Professional Markdown files that you can read directly, convert to PDF, or share with your team. Each battle card includes a profile table, strengths/weaknesses, positioning strategy, sales scripts, visual landscape map, and team takeaways.</div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">Can I add my own competitors?</div>
+                    <div class="faq-answer">Yes. The tool accepts any competitor name and works with custom data. You can also batch-import from a CSV file to generate cards for multiple competitors at once. The 10 industry templates are starting points, not limitations.</div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">Can I resell this to my clients or team?</div>
+                    <div class="faq-answer">Yes. Purchase includes resale rights for internal team use. The AI Revenue Toolkit bundle includes white-label rights for agencies to rebrand and resell to their clients.</div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">Does it require any API keys or subscriptions?</div>
+                    <div class="faq-answer">Zero. No API keys, no subscriptions, no internet required after download. Runs on any machine with Python 3.4+. Pure offline tool with sample data included.</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p>© 2026 AI Agency Competitor Battle Cards — Part of the <a href="https://tennie321.github.io/ai-revenue-toolkit/">AI Revenue Toolkit</a> bundle</p>
+            <p style="margin-top: 8px;"><a href="https://github.com/Tennie321/ai-competitor-battle-cards">GitHub</a> • <a href="https://tennie321.github.io/ai-revenue-toolkit/">Bundle</a></p>
+        </div>
+    </footer>
+</body>
+</html>
